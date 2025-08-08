@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>WebXR QR Code Viewer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-aframe.prod.js"></script>
+  </head>
+  <body>
+    <a-scene mindar-aframe="imageSystem: 'qr', qrCode: 'true'" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+      <a-camera active="false" position="0 0 0" look-controls="enabled: false"></a-camera>
+      <a-entity mindar-aframe-target="targetIndex: 0">
+        <a-box color="yellow" opacity="0.5" position="0 0.5 0" rotation="45 45 45">
+          <a-animation attribute="rotation" to="45 45 405" dur="2000" repeat="indefinite" easing="linear"></a-animation>
+        </a-box>
+      </a-entity>
+    </a-scene>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const sceneEl = document.querySelector('a-scene');
+        sceneEl.addEventListener('targetFound', event => {
+          console.log('QR code found!', event);
+        });
+        sceneEl.addEventListener('targetLost', event => {
+          console.log('QR code lost.', event);
+        });
+      });
+    </script>
+  </body>
+</html>
